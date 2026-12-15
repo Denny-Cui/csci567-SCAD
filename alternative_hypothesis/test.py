@@ -30,13 +30,8 @@ def test(test_data, test_target_data, test_neigh_data,
     print('test_HR:', test_hr)
     print('test_NDCG:', test_ndcg)
 
-    # L3: split the test users by whether their target appears in their (visible) neighbour items
-    in_neigh = (test_neigh_data == test_target_data[:, None, None]).flatten(1).any(dim=1).numpy()
     row = dict(extra or {})
-    row.update({'test_hr': test_hr, 'test_ndcg': test_ndcg,
-                'frac_tgt_in_neigh': float(in_neigh.mean()),
-                'hr_tgt_in_neigh': float(hits[in_neigh].mean()) if in_neigh.any() else float('nan'),
-                'hr_tgt_not_in_neigh': float(hits[~in_neigh].mean()) if (~in_neigh).any() else float('nan')})
+    row.update({'test_hr': test_hr, 'test_ndcg': test_ndcg})
     write_header = not os.path.exists('results.csv')
     with open('results.csv', 'a') as f:
         if write_header:

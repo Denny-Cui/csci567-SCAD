@@ -9,7 +9,7 @@ from model.SCAD import SCAD
 from test import test
 from train import train
 from utils import (read_file_to_four, get_item_id, get_dataset, 
-                   set_seed, transform_neighbors, mask_target_in_neighbors)
+                   set_seed, transform_neighbors)
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--p', default='train', help='mode: test | train')
@@ -28,8 +28,6 @@ parser.add_argument('--nia_mode', default='activation', choices=['activation', '
                     help='how neighbour hidden states are pooled (version 3 = mean)')
 parser.add_argument('--neighbor_mode', default='original', choices=['original', 'self', 'random'],
                     help='which neighbour sequences are fed (version 2 = self, version 4 = random)')
-parser.add_argument('--mask_test_target', action='store_true',
-                    help='L1: at test time, replace target items inside the neighbour sequences with random items')
 args = parser.parse_args()
 
 basic_path = './'
@@ -104,9 +102,6 @@ if __name__ == '__main__':
     test_neigh_data = torch.LongTensor(test_neigh_data)  # [1148, 5, 7]
     print('test:', test_data.shape, test_target_data.shape, test_neigh_data.shape)
 
-    if args.mask_test_target:
-        test_neigh_data = mask_target_in_neighbors(test_data, test_target_data, test_neigh_data, item_num, args.seed)
-
     # one checkpoint per (dataset, variant, seed) so parallel / repeated runs never overwrite each other
     model_name = f'{dataset}_{model_type}_{topn}_k{k}_nia-{args.nia_mode}_nb-{args.neighbor_mode}_s{args.seed}'
     model = SCAD(gru_input_feature, gru_output_feature, gru_layer_num, item_num, seq_len, k, nia_mode=args.nia_mode)
@@ -120,7 +115,7 @@ if __name__ == '__main__':
         print(f'{dataset} training finished')
 
     extra = {'dataset': dataset, 'nia_mode': args.nia_mode, 'neighbor_mode': args.neighbor_mode,
-             'mask_test_target': args.mask_test_target, 'seed': args.seed, 'lr': lr, 'k': k}
+             'seed': args.seed, 'lr': lr, 'k': k}
     extra.update(train_info)
     test(test_data, test_target_data, test_neigh_data, batch_size, dataset, topn, model_type, model_name, model, k,
          seed=args.seed, extra=extra)

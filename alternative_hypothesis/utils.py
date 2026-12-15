@@ -162,14 +162,6 @@ def transform_neighbors(mode, user_item, neigh_item, seed):
         return out
     raise ValueError(mode)
 
-def mask_target_in_neighbors(data, target, neigh, item_num, seed):
-    """L1 leakage check: replace every neighbour item equal to the target with a random item."""
-    g = torch.Generator().manual_seed(seed)
-    neigh = neigh.clone()
-    hit = neigh == target[:, None, None]
-    neigh[hit] = torch.randint(0, item_num, (int(hit.sum()),), generator=g)
-    return neigh
-
 def metrics_per_sample(model, loader, topn):
     """Same ranking as metrics(), but returns per-user hit (0/1) and ndcg arrays."""
     hits, ndcgs = [], []
