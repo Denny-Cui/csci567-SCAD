@@ -1,6 +1,6 @@
 # SCAD: A Lightweight Recommendation Model based on Multi-interest
 
-[Xiaotong Cui](cuixiaot@usc.edu), [Zherui Li](zheruil@usc.edu), [Xiang Lin](xlin3364@usc.edu), [Shao-Yuan Huang](shuang93@usc.edu)
+ [Xiang Lin](xlin3364@usc.edu), [Zherui Li](zheruil@usc.edu), [Shao-Yuan Huang](shuang93@usc.edu), [Xiaotong Cui](cuixiaot@usc.edu)
 
 ## Project Overview
 
