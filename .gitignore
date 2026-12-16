@@ -11,6 +11,7 @@ note.txt
 process.txt
 note_mean.csv
 process_mean.txt
+alternative_hypothesis/results/
 
 # local docs (not tracked)
 doc/

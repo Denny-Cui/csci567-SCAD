@@ -23,22 +23,22 @@ The environment file installs the CUDA 12.1 build of PyTorch. For CPU-only setup
 
 The repository includes Yoochoose (`yoochoose`) and Lfm-1b (`lfm`) under `datasets/`.
 
-For a custom dataset, put both files below in `datasets/{dataset_name}/`. Use the same user order in both files and provide exactly five neighbors per user in `user_item_neigh`.
+For a custom dataset, put both files below in `datasets/{dataset_name}/`. Use the same user order in both files and provide exactly five neighbors per user in `user_item_neigh.csv`.
 
 | File | Fields per line |
 | --- | --- |
-| `user_item_8` | `<user_id> <item_id1> ... <item_id8>` |
-| `user_item_neigh` | `<user_id> <neigh_id> <item_id1> ... <item_id8>` |
+| `user_item_8.csv` | `<user_id> <item_id1> ... <item_id8>` |
+| `user_item_neigh.csv` | `<user_id> <neigh_id> <item_id1> ... <item_id8>` |
 
-Each row in `user_item_neigh` contains the eight items associated with that neighbor. Pass the custom dataset's directory name to `--dataset` for both training and testing.
+Each row in `user_item_neigh.csv` contains the eight items associated with that neighbor. Pass the custom dataset's directory name to `--dataset` for both training and testing.
 
 ## Reproduce the Original SCAD Model
 
 The examples below use the original `main.py` entry point. Run the training command first to create the checkpoint used by the test command.
 
 ```bash
-python3 main.py --p train --dataset lfm
-python3 main.py --p test --dataset lfm
+python3 src/main.py --p train --dataset lfm
+python3 src/main.py --p test --dataset lfm
 ```
 
 Replace `lfm` with `yoochoose` or a custom dataset name. See the original code for the available hyperparameters.
@@ -105,5 +105,3 @@ The seed controls Python's `random`, NumPy, PyTorch, and the training data loade
 | `logs/` | Per-run console logs from the full experiment command above. |
 
 The results table records the dataset, modes, and seed (`dataset`, `nia_mode`, `neighbor_mode`, `seed`), hyperparameters (`lr`, `k`), training and checkpoint epochs (`epochs_run`, `best_epoch`), best validation scores (`best_valid_hr`, `best_valid_ndcg`), and test HR@5 and NDCG@5 (`test_hr`, `test_ndcg`). Epoch and validation fields are empty for test-only runs.
-
-The project’s reported runs are available in [results.csv](alternative_hypothesis/results/results.csv).
