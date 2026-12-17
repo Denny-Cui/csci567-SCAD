@@ -34,9 +34,10 @@ Each row in `user_item_neigh.csv` contains the eight items associated with that 
 
 ## Reproduce the Original SCAD Model
 
-The examples below use the original `main.py` entry point. Run the training command first to create the checkpoint used by the test command.
+The examples below use the original entry point, `src/main.py`. Run them from the repository root. The original code saves checkpoints to `save_model/` but does not create that folder, so create it first. Run the training command before the test command, because testing loads the checkpoint saved by training.
 
 ```bash
+mkdir -p save_model
 python3 src/main.py --p train --dataset lfm
 python3 src/main.py --p test --dataset lfm
 ```
